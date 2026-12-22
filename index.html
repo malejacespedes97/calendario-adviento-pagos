@@ -207,7 +207,7 @@ for(const k in BAKED)data[+k]=BAKED[k];
 let opened=new Set();
 try{(JSON.parse(localStorage.getItem(KEY))||[]).forEach(n=>opened.add(n))}catch(_){}
 let current=null,opener=null,db=null,assets=null,finaleShown=false;
-const src=n=>data[n]&&data[n].foto?'/_blob/'+data[n].foto:'fotos/foto'+String(n).padStart(2,'0')+'.jpg';
+const src=n=>data[n]&&data[n].foto?'/_blob/'+data[n].foto:'fotos/foto'+String(n).padStart(2,'0')+'.jpg?v=3';
 
 const rows=document.querySelectorAll('.row');
 layout.forEach((list,i)=>{
