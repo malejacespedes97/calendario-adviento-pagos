@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario de adviento del equipo</title>
+<meta name="claude:search" content="Calendario de adviento navideño con 14 puertas, una por cada persona del equipo. Al tocar una puerta se abre una tarjeta con su foto, un título y un mensaje de agradecimiento que se puede editar. Estilo vino oscuro con destellos, tipografía serif elegante y un final cuando se abren todas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--wine:#530a10;--stripe:#610c14;--door:#960e23;--line:#c1142d;--opened:#7a0a1c;--cream:#f3e9e6;--peach:#ffe2d5;--blush:#da5c65}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--wine);color:var(--cream);font:16px/1.55 'Encode Sans Condensed',system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:'Encode Sans Condensed',system-ui,sans-serif;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+[hidden]{display:none!important}
+.sparkle{width:20px;height:20px;fill:#edeced;opacity:.85;animation:twinkle 4.7s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:.85}}
+@keyframes pulse{0%,100%{box-shadow:0 0 28px 10px #f0c0a63b}50%{box-shadow:0 0 48px 18px #f0c0a68c}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stripes" aria-hidden="true"><span></span><span class="a"></span><span></span><span class="a"></span><span></span><span class="a"></span><span></span><span class="a"></span><span></span></div>
+<div id="trail" aria-hidden="true"></div>
+
+<style>
+.stripes{position:fixed;inset:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));pointer-events:none;z-index:0}
+.stripes .a{background:var(--stripe)}
+#trail{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}
+.trail{position:fixed;width:20px;height:20px;fill:var(--cream);pointer-events:none;animation:fade .7s ease-out forwards}
+@keyframes fade{0%{opacity:.85;transform:translate(-50%,-50%) scale(.7)}100%{opacity:0;transform:translate(-50%,-50%) scale(.08) rotate(40deg)}}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:40px 24px 32px;display:flex;flex-direction:column;gap:28px;min-height:100vh}
+header{text-align:center;display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,72px)}
+.cluster{position:relative;flex:0 0 90px;height:96px}
+.cluster svg{position:absolute}
+.brand{font-size:12px;font-weight:700;letter-spacing:.3em;margin:0 0 14px;color:var(--peach)}
+h1{font-size:clamp(38px,7vw,80px);line-height:1.08;margin:0;color:#fff}
+.sub{font-size:clamp(16px,2.2vw,22px);line-height:1.6;margin:14px 0 0;color:#fff;opacity:.88}
+@media(max-width:640px){.cluster{display:none}}
+</style>
+<div class="wrap">
+<header>
+<div class="cluster" aria-hidden="true">
+<svg class="sparkle" style="right:6px;top:6px;width:23px" viewBox="0 0 24 24"><path d="M12 0C13.4 8.6 15.4 10.6 24 12C15.4 13.4 13.4 15.4 12 24C10.6 15.4 8.6 13.4 0 12C8.6 10.6 10.6 8.6 12 0Z"/></svg>
+<svg class="sparkle" style="right:34px;top:46px;width:11px;animation-delay:-3.7s" viewBox="0 0 24 24"><path d="M12 0C13.4 8.6 15.4 10.6 24 12C15.4 13.4 13.4 15.4 12 24C10.6 15.4 8.6 13.4 0 12C8.6 10.6 10.6 8.6 12 0Z"/></svg>
+<svg class="sparkle" style="left:20px;top:74px;width:14px;animation-delay:-.8s" viewBox="0 0 24 24"><path d="M12 0C13.4 8.6 15.4 10.6 24 12C15.4 13.4 13.4 15.4 12 24C10.6 15.4 8.6 13.4 0 12C8.6 10.6 10.6 8.6 12 0Z"/></svg>
+</div>
+<div>
+<p class="brand">EQUIPO PAGOS · RETRO NAVIDEÑA 2026</p>
+<h1>Abre tu diciembre</h1>
+<p class="sub">14 puertas, 14 personas, un año de trabajo juntos</p>
+</div>
+<div class="cluster" aria-hidden="true">
+<svg class="sparkle" style="left:8px;top:16px;width:16px;animation-delay:-2.2s" viewBox="0 0 24 24"><path d="M12 0C13.4 8.6 15.4 10.6 24 12C15.4 13.4 13.4 15.4 12 24C10.6 15.4 8.6 13.4 0 12C8.6 10.6 10.6 8.6 12 0Z"/></svg>
+<svg class="sparkle" style="left:38px;top:62px;width:20px;animation-delay:-1.3s" viewBox="0 0 24 24"><path d="M12 0C13.4 8.6 15.4 10.6 24 12C15.4 13.4 13.4 15.4 12 24C10.6 15.4 8.6 13.4 0 12C8.6 10.6 10.6 8.6 12 0Z"/></svg>
+</div>
+</header>
+
+<style>
+main{flex:1;display:flex;flex-direction:column;gap:10px}
+.row{display:grid;gap:10px;min-height:clamp(120px,18vw,190px)}
+.r1{grid-template-columns:1fr 1fr 1.5fr 1fr 1fr}
+.r2{grid-template-columns:1.5fr 1fr 1fr 1fr 1.5fr}
+.r3{grid-template-columns:1fr 1.5fr 1.5fr 1fr}
+.door{position:relative;isolation:isolate;display:grid;place-items:center;border:0;padding:0;background:var(--door);color:var(--cream);transition:transform .18s ease;overflow:hidden}
+.door::before,.door::after{content:"";position:absolute;border:2px solid var(--line);pointer-events:none;z-index:2}
+.door::before{inset:12px}.door::after{inset:17px}
+.door:hover{transform:translateY(-2px)}
+.door:active{transform:scale(.98)}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.door .num{position:relative;z-index:3;font-family:'Encode Sans Condensed',system-ui,sans-serif;font-size:clamp(20px,3vw,30px);line-height:1;font-weight:700}
+.door.open{background:var(--opened)}
+.door.open img{opacity:.55}
+.door.open::before,.door.open::after{border-color:#f3e9e680}
+.door.open .num{color:#fff;background:#530a10cc;padding:8px 12px}
+.door.ready{animation:pulse 3.1s ease-in-out infinite;z-index:1;overflow:visible}
+.door.ready img{display:none}
+@media(max-width:640px){.r1,.r2,.r3{grid-template-columns:repeat(3,minmax(0,1fr))}.row{min-height:0}.door{aspect-ratio:1}.door::before{inset:6px}.door::after{inset:10px}.r1 .door:nth-child(3),.r2 .door:first-child{grid-column:span 2;aspect-ratio:auto}}
+</style>
+<main id="grid" aria-label="Calendario de adviento con 14 puertas">
+<div class="row r1"></div>
+<div class="row r2"></div>
+<div class="row r3"></div>
+</main>
+
+<style>
+footer{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.lock{display:flex;align-items:center;gap:16px;font-size:18px;font-weight:700;color:#fff}
+.lock svg{width:12px;height:12px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tool{min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:5px;background:var(--door);font-size:14px}
+.tool:hover{background:#ad0019}
+#count{font-size:14px;color:var(--peach)}
+</style>
+<footer>
+<div class="lock"><svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.4 8.6 15.4 10.6 24 12C15.4 13.4 13.4 15.4 12 24C10.6 15.4 8.6 13.4 0 12C8.6 10.6 10.6 8.6 12 0Z"/></svg><span>Equipo Pagos</span><svg class="sparkle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.4 8.6 15.4 10.6 24 12C15.4 13.4 13.4 15.4 12 24C10.6 15.4 8.6 13.4 0 12C8.6 10.6 10.6 8.6 12 0Z"/></svg></div>
+<p id="count">0 de 14 puertas abiertas</p>
+<div class="tools">
+<button class="tool" id="openAll" type="button">Abrir todas</button>
+<button class="tool" id="reset" type="button">Cerrar todas</button>
+</div>
+</footer>
+</div>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:20;background:#0d0004c4}
+.dialog{position:fixed;top:50%;left:50%;z-index:30;width:min(620px,calc(100% - 32px));transform:translate(-50%,-50%)}
+.close{position:absolute;top:-40px;right:0;border:0;background:none;font-size:20px;min-height:40px;padding:4px 0 4px 12px}
+.card{position:relative;background:#960f23;padding:36px;box-shadow:0 24px 80px #16000766;max-height:calc(100vh - 80px);overflow-y:auto}
+.day{font-weight:700;letter-spacing:.15rem;margin:0 0 10px;text-align:center;font-size:15px}
+.ttl{font-size:clamp(28px,5vw,38px);line-height:1.2;text-align:center;margin:0 0 22px}
+.frame{width:fit-content;max-width:100%;margin:0 auto;background:#fbf6ea;padding:10px 10px 34px;box-shadow:0 14px 40px #1600077a;transform:rotate(-2deg)}
+.photo{display:block;height:min(320px,42vh);width:auto;max-width:100%;object-fit:cover;background:var(--stripe)}
+.edit-btn svg{width:16px;height:16px;vertical-align:-3px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:2}
+.pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pick img{width:56px;height:72px;object-fit:cover;border:2px solid var(--cream)}
+.info{background:var(--stripe);text-align:center;margin-top:20px;padding:28px 24px}
+.lbl{font-weight:700;letter-spacing:.15rem;margin:0 0 16px;font-size:14px;color:var(--peach)}
+.msg{font-size:clamp(18px,2.6vw,22px);line-height:1.6;margin:0;white-space:pre-line}
+.msg.empty{opacity:.7;font-style:italic}
+.edit-btn{margin-top:22px;min-height:44px;padding:8px 20px;border:0;border-radius:5px;background:#fff;color:var(--wine);font-weight:500}
+.edit-btn:hover{background:#ad0019;color:var(--cream)}
+.form{display:flex;flex-direction:column;gap:12px;text-align:left;margin-top:20px}
+.form label{font-size:13px;font-weight:600;letter-spacing:.04em}
+.form input,.form textarea{width:100%;font:16px/1.5 'Encode Sans Condensed',sans-serif;color:var(--cream);background:#530a10;border:1px solid var(--line);border-radius:5px;padding:10px 12px}
+.form textarea{min-height:130px;resize:vertical}
+.form .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.save{min-height:44px;padding:8px 20px;border:0;border-radius:5px;background:var(--peach);color:var(--wine);font-weight:600}
+.cancel{min-height:44px;padding:8px 20px;border:1px solid var(--cream);border-radius:5px;background:transparent}
+.note{font-size:13px;margin:4px 0 0;color:var(--peach);min-height:1.2em}
+.finale{text-align:center;padding:56px 24px 72px;position:relative}
+.finale::before,.finale::after{content:"";position:absolute;inset:0;border:2px solid var(--line);pointer-events:none}
+.finale::after{inset:12px}
+.finale svg{width:40px;height:40px;fill:#d99aa0}
+.finale h2{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:28px 0 20px}
+.finale p{font-weight:300;font-size:20px;line-height:1.65;margin:0}
+.card.is-finale{animation:pulse 3.1s ease-in-out infinite}
+@media(max-width:460px){.card{padding:20px}}
+</style>
+<div id="scrim" class="scrim" hidden></div>
+<section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="ttl" hidden>
+<button id="close" class="close" type="button" aria-label="Cerrar">X</button>
+<div id="card" class="card">
+<div id="reveal">
+<p id="day" class="day">PUERTA 1</p>
+<h2 id="ttl" class="ttl"></h2>
+<div class="frame"><img id="photo" class="photo" alt=""></div>
+<div class="info">
+<p class="lbl">GRACIAS POR ESTE AÑO</p>
+<div id="view">
+<p id="msg" class="msg"></p>
+</div>
+<form id="form" class="form" hidden>
+<label for="f-title">Título de la tarjeta</label>
+<input id="f-title" type="text" maxlength="80" autocomplete="off">
+<label for="f-msg">Mensaje para esta persona</label>
+<textarea id="f-msg" maxlength="800" placeholder="Escribe aquí lo que le quieres agradecer a esta persona"></textarea>
+<div id="photoField" hidden>
+<label for="f-photo">Cambiar foto (opcional, mejor una foto grande y nítida)</label>
+<div class="pick"><img id="f-prev" alt=""><input id="f-photo" type="file" accept="image/jpeg,image/png,image/webp"></div>
+</div>
+<div class="acts">
+<button id="cancel" class="cancel" type="button">Cancelar</button>
+<button class="save" type="submit">Guardar</button>
+</div>
+<p id="note" class="note" aria-live="polite"></p>
+</form>
+</div>
+</div>
+<div id="finale" class="finale" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.4 8.6 15.4 10.6 24 12C15.4 13.4 13.4 15.4 12 24C10.6 15.4 8.6 13.4 0 12C8.6 10.6 10.6 8.6 12 0Z"/></svg>
+<h2 id="fttl">14 de 14,<br>abiertas.</h2>
+<p>Gracias por hacer equipo este 2026.<br>Felices fiestas, donde sea que estén.</p>
+</div>
+</div>
+</section>
+
+<script>
+{
+const PATH='M12 0C13.4 8.6 15.4 10.6 24 12C15.4 13.4 13.4 15.4 12 24C10.6 15.4 8.6 13.4 0 12C8.6 10.6 10.6 8.6 12 0Z';
+const WORDS=['Constancia','Alegría','Compromiso','Paciencia','Creatividad','Empatía','Liderazgo','Apoyo','Energía','Generosidad','Resiliencia','Confianza','Talento','Liderazgo'];
+const TOTAL=14;
+const layout=[[7,1,11,4,9],[13,3,8,14,2],[5,10,12,6]];
+const KEY='adviento-pagos-2026:abiertas';
+const $=id=>document.getElementById(id);
+const data={};
+for(let n=1;n<=TOTAL;n++)data[n]={titulo:WORDS[n-1],mensaje:''};
+const BAKED={"1": {"titulo": "Jordan", "mensaje": "Siempre llegas con una idea y con las ganas de hacerla realidad. Y lo que más me gusta es que piensas en los demás: dejas todo documentado sin que nadie te lo pida, para que a nadie le toque sufrir después.\n\nGracias por ese detalle tan bonito. Qué bueno tenerte en el equipo."}, "10": {"titulo": "Isa", "mensaje": "Tú siempre estás pendiente. Uno te dice algo y ya lo tienes en cuenta y cuando alguien necesita apoyo, eres de las primeras en aparecer.\n\nGracias por ser tan atenta y tan linda con todos."}, "11": {"titulo": "Angelo", "mensaje": "Eres de esas personas con las que da gusto trabajar. Siempre respetuoso, juicioso y dispuesto a ayudar, sin que uno tenga que pedirlo.\n\nGracias por tu buena energía y por ser tan buena persona. Te aprecio un montón."}, "12": {"titulo": "Jordan", "mensaje": "tú eres un teso!!! y lo digo con toda la admiración. Nunca te quedas con lo primero: siempre vas más allá, propones y preguntas y eso nos jala a todos hacia arriba.\n\nGracias por inspirarnos sin siquiera proponerlo. Te admiro un montón."}, "13": {"titulo": "Dani", "mensaje": "Tienes un corazón enorme. Siempre estás dispuesto a ayudar a quien sea, y eso dice mucho de ti.\n\nYo sé que puedes con todo lo que te pongamos, y quiero verte brillar todavía más en 2027. Gracias por ser como eres."}, "14": {"titulo": "Rogert", "mensaje": "Siempre que te busco, estás con la mejor disposición para apoyar. Y me encanta que cuando no sabes algo no te quedas quieto: buscas, preguntas y vuelves con la respuesta. Eso habla de un líder humilde y de una gran persona.\n\nGracias por estar siempre para nosotros."}, "2": {"titulo": "Nico", "mensaje": "Llevas poquito con nosotros y ya se siente tu presencia. Me encanta que digas las cosas como son y en el momento que es. Eso es honestidad y se agradece muchísimo.\n\nBienvenido al equipo, me alegra tenerte con nosotros"}, "3": {"titulo": "Chris", "mensaje": "Tú quieres todo para ya y la verdad eso nos pone a todos a correr jajajaj. Detrás de ese afán hay alguien muy comprometido, que cuida cada detalle porque le importa que las cosas salgan bien.\n\nGracias por ponerle tanto corazón a lo que haces."}, "4": {"titulo": "Luisfe", "mensaje": "De verdad no conozco a nadie más organizado y enfocado que tú. Contigo uno siempre sabe para dónde va y eso da mucha tranquilidad.\n\nTe vamos a extrañar muchísimo. Gracias por todo lo que nos enseñaste y mucha suerte en lo que viene. Allá también vas a dejar huella."}, "5": {"titulo": "Ronald", "mensaje": "Tú eres de pocas palabras: sí o no, y listo. Pero cuando te necesito, ahí estás y de una. Todavía me sorprende lo rápido que haces las cosas.\n\nGracias por estar siempre. Te aprecio mucho, mi mano derecha jejeje"}, "6": {"titulo": "Aleja", "mensaje": "Esta puerta es para ustedes, equipo. Gracias por ser como son y por todo lo que construimos juntos este año. Sin ustedes nada de esto fluiría como fluye.\n\nLos aprecio muchísimo y me siento muy afortunada de trabajar con cada uno de ustedes, los quiero"}, "7": {"titulo": "Rossi", "mensaje": "De pocas palabras y muy asertiva. Me encanta eso de ti: no necesitas hacer ruido para que todos te escuchemos.\n\nGracias por tu calidez y por ser tan tú. Te aprecio mucho."}, "8": {"titulo": "Andresito", "mensaje": "Tú eres el horizonte de este equipo. Nos guías, nos explicas mil veces si hace falta y siempre con una paciencia que admiro mucho. Y con todo lo que sabes, sigues siendo de las personas más humildes que conozco.\n\nSin ti, Pagos no sería Pagos. Agradecida con la vida por ponerme un compañero como tu en el camino"}, "9": {"titulo": "Pao", "mensaje": "Tú llegas y se siente. Tu energía se contagia y siempre que alguien necesita una mano, ahí estás tú.\n\nGracias por esa disposición tan bonita y por cuidar tanto a tu equipo. Qué bendición tenerte cerca."}};
+for(const k in BAKED)data[+k]=BAKED[k];
+let opened=new Set();
+try{(JSON.parse(localStorage.getItem(KEY))||[]).forEach(n=>opened.add(n))}catch(_){}
+let current=null,opener=null,db=null,assets=null,finaleShown=false;
+const src=n=>data[n]&&data[n].foto?'/_blob/'+data[n].foto:'fotos/foto'+String(n).padStart(2,'0')+'.jpg';
+
+const rows=document.querySelectorAll('.row');
+layout.forEach((list,i)=>{
+  list.forEach(n=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='door';b.dataset.n=n;
+    const img=document.createElement('img');
+    img.src=src(n);img.alt='';
+    const s=document.createElement('span');s.className='num';s.textContent=n;
+    b.append(img,s);
+    b.addEventListener('click',()=>openDoor(n,b));
+    rows[i].appendChild(b);
+  });
+});
+const doors=[...document.querySelectorAll('.door')];
+
+function refreshDoors(){doors.forEach(d=>{const i=d.querySelector('img');const u=src(+d.dataset.n);if(i.getAttribute('src')!==u)i.src=u})}
+function nextReady(){for(let n=1;n<=TOTAL;n++)if(!opened.has(n))return n;return 0}
+function paint(){
+  const r=nextReady();
+  doors.forEach(d=>{
+    const n=+d.dataset.n,o=opened.has(n);
+    d.classList.toggle('open',o);
+    d.classList.toggle('ready',n===r);
+    d.setAttribute('aria-label',(o?'Volver a abrir':'Abrir')+' puerta '+n+(n===r?', la siguiente':''));
+  });
+  $('count').textContent=opened.size+' de '+TOTAL+' puertas abiertas';
+}
+function store(){try{localStorage.setItem(KEY,JSON.stringify([...opened]))}catch(_){}}
+
+function fill(n){
+  const d=data[n];
+  $('day').textContent='PUERTA '+n;
+  $('ttl').textContent=d.titulo||('Puerta '+n);
+  $('photo').src=src(n);
+  $('photo').alt='Foto de la persona de la puerta '+n;
+  const m=$('msg');
+  if(d.mensaje){m.textContent=d.mensaje;m.classList.remove('empty')}
+  else{m.textContent='Aún no hay mensaje. Toca “Editar mensaje” para escribirle algo a esta persona.';m.classList.add('empty')}
+}
+function show(){
+  $('dialog').hidden=false;$('scrim').hidden=false;document.body.style.overflow='hidden';
+  $('card').scrollTop=0;$('close').focus({preventScroll:true});
+}
+function openDoor(n,btn){
+  current=n;opener=btn;
+  opened.add(n);store();paint();
+  $('finale').hidden=true;$('reveal').hidden=false;$('card').classList.remove('is-finale');
+  closeForm();fill(n);show();
+}
+function showFinale(){
+  finaleShown=true;current=null;
+  $('reveal').hidden=true;$('finale').hidden=false;$('card').classList.add('is-finale');
+  $('dialog').setAttribute('aria-labelledby','fttl');show();
+}
+function close(){
+  if($('dialog').hidden)return;
+  $('dialog').hidden=true;$('scrim').hidden=true;document.body.style.overflow='';
+  $('dialog').setAttribute('aria-labelledby','ttl');
+  const wasFinale=!$('finale').hidden;
+  if(opener)opener.focus({preventScroll:true});
+  if(!wasFinale&&opened.size===TOTAL&&!finaleShown)showFinale();
+}
+function closeForm(){$('form').hidden=true;$('view').hidden=false;$('note').textContent=''}
+
+$('close').addEventListener('click',close);
+$('scrim').addEventListener('click',close);
+false&&$('edit')?.addEventListener('click',()=>{
+  const d=data[current];
+  $('f-title').value=d.titulo||'';$('f-msg').value=d.mensaje||'';
+  $('f-photo').value='';$('f-prev').src=src(current);$('photoField').hidden=!assets;
+  $('view').hidden=true;$('form').hidden=false;$('note').textContent='';$('f-msg').focus();
+});
+$('cancel').addEventListener('click',closeForm);
+$('f-photo').addEventListener('change',()=>{const f=$('f-photo').files[0];if(f)$('f-prev').src=URL.createObjectURL(f)});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const n=current;if(!n)return;
+  const rec={titulo:$('f-title').value.trim(),mensaje:$('f-msg').value.trim()};
+  if(data[n].foto)rec.foto=data[n].foto;
+  const file=$('f-photo').files&&$('f-photo').files[0];
+  if(file&&assets){
+    $('note').textContent='Subiendo foto…';
+    try{const up=await assets.upload(file);rec.foto=up.id}
+    catch(err){$('note').textContent=(err&&err.message)||'No se pudo subir la foto.';return}
+  }
+  data[n]=rec;fill(n);refreshDoors();
+  if(db){
+    $('note').textContent='Guardando…';
+    try{await db.doc('mensajes/d'+n).set(rec);closeForm()}
+    catch(_){$('note').textContent='No se pudo guardar para todos. Solo quien puede editar esta página puede cambiar los mensajes.'}
+  }else{
+    try{localStorage.setItem('adviento-pagos-2026:m'+n,JSON.stringify(rec))}catch(_){}
+    closeForm();
+  }
+});
+$('openAll').addEventListener('click',()=>{for(let n=1;n<=TOTAL;n++)opened.add(n);store();paint()});
+$('reset').addEventListener('click',()=>{opened.clear();finaleShown=false;store();paint()});
+document.addEventListener('keydown',e=>{
+  if($('dialog').hidden)return;
+  if(e.key==='Escape'){e.preventDefault();if(!$('form').hidden)closeForm();else close()}
+  if(e.key==='Tab'){
+    const f=[...$('dialog').querySelectorAll('button,input,textarea')].filter(x=>x.getClientRects().length);
+    if(!f.length)return;
+    const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+
+let last=0,rot=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function spark(x,y){
+  if(reduce.matches)return;
+  const t=performance.now();if(t-last<45)return;last=t;rot=(rot+17)%360;
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','trail');
+  s.style.left=x+'px';s.style.top=y+'px';
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',PATH);s.appendChild(p);
+  $('trail').appendChild(s);setTimeout(()=>s.remove(),750);
+}
+addEventListener('mousemove',e=>spark(e.clientX,e.clientY),{passive:true});
+
+for(let n=1;n<=TOTAL;n++){try{const r=JSON.parse(localStorage.getItem('adviento-pagos-2026:m'+n));if(r)data[n]=r}catch(_){}}
+paint();
+
+const use=window.claude&&window.claude.use;
+if(use){
+  use('db').then(d=>{
+    if(!d)return;db=d;
+    db.collection('mensajes').onSnapshot(snap=>{
+      snap.docs.forEach(s=>{
+        const n=+String(s.id).replace('d','');
+        if(n>=1&&n<=TOTAL&&s.exists){const v=s.data();const r={titulo:String(v.titulo||''),mensaje:String(v.mensaje||'')};if(v.foto&&/^[A-Za-z0-9_-]+$/.test(String(v.foto)))r.foto=String(v.foto);data[n]=r}
+      });
+      refreshDoors();
+      if(current&&!$('dialog').hidden&&$('form').hidden)fill(current);
+    },()=>{});
+  }).catch(()=>{});
+  use('assets').then(a=>{assets=a||null}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
