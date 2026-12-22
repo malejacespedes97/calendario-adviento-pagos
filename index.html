@@ -139,7 +139,16 @@ footer{display:flex;flex-direction:column;align-items:center;gap:12px;text-align
 .finale h2{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:28px 0 20px}
 .finale p{font-weight:300;font-size:20px;line-height:1.65;margin:0}
 .card.is-finale{animation:pulse 3.1s ease-in-out infinite}
-@media(max-width:460px){.card{padding:20px}}
+.close-bottom{display:block;margin:22px auto 0;min-height:48px;padding:10px 28px;border:1px solid var(--cream);border-radius:5px;background:transparent;font-weight:600}
+.close-bottom:hover{background:#ad0019}
+@media(max-width:640px),(max-height:620px){
+.dialog{top:max(12px,env(safe-area-inset-top));bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;width:auto;transform:none!important;display:flex;flex-direction:column}
+.close{position:static;align-self:flex-end;min-width:48px;min-height:48px;padding:0 14px;margin-bottom:6px;font-size:22px;font-weight:700;background:#960f23;border-radius:999px}
+.card{flex:1;max-height:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 18px}
+.photo{height:min(260px,34vh)}
+.info{padding:22px 16px}
+.finale{padding:40px 16px 48px}
+}
 </style>
 <div id="scrim" class="scrim" hidden></div>
 <section id="dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="ttl" hidden>
@@ -170,6 +179,7 @@ footer{display:flex;flex-direction:column;align-items:center;gap:12px;text-align
 <p id="note" class="note" aria-live="polite"></p>
 </form>
 </div>
+<button id="close2" class="close-bottom" type="button">Cerrar</button>
 </div>
 <div id="finale" class="finale" hidden>
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.4 8.6 15.4 10.6 24 12C15.4 13.4 13.4 15.4 12 24C10.6 15.4 8.6 13.4 0 12C8.6 10.6 10.6 8.6 12 0Z"/></svg>
@@ -261,6 +271,7 @@ function close(){
 function closeForm(){$('form').hidden=true;$('view').hidden=false;$('note').textContent=''}
 
 $('close').addEventListener('click',close);
+$('close2').addEventListener('click',close);
 $('scrim').addEventListener('click',close);
 false&&$('edit')?.addEventListener('click',()=>{
   const d=data[current];
